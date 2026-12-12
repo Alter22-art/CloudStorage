@@ -109,6 +109,36 @@
         text-align: right;
     }
 
+    /* Mode List Folder */
+    .drive-folder-grid.list-mode {
+        grid-template-columns: 1fr !important;
+        gap: 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .drive-folder-grid.list-mode .drive-folder-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 10px;
+        border: 0;
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .drive-folder-grid.list-mode .drive-folder-link {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        padding: 6px 8px !important;
+    }
+
+    .drive-folder-grid.list-mode .drive-folder-delete {
+        padding: 0 4px 0 0;
+        flex-shrink: 0;
+    }
+
     .drive-file-grid.list-mode {
         grid-template-columns: 1fr;
         gap: 0;
@@ -380,12 +410,30 @@
 
 {{-- Folder --}}
 <div class="saas-card drive-section p-4 mb-4">
-    <div class="drive-section-heading">
-        <h6 class="fw-bold mb-0">
-            <i class="bi bi-folder-fill text-warning me-2"></i>Folder
-        </h6>
+    <div class="drive-section-heading flex-wrap">
+        <div>
+            <h6 class="fw-bold mb-1">
+                <i class="bi bi-folder-fill text-warning me-2"></i>Folder
+            </h6>
 
-        <span class="text-secondary small" id="folderCount">{{ $folders->count() }} item</span>
+            <span class="text-secondary small" id="folderCount">{{ $folders->count() }} item</span>
+        </div>
+
+        <div class="btn-group btn-group-sm" role="group" aria-label="Tampilan folder">
+            <button type="button"
+                    class="btn btn-outline-secondary drive-view-btn active"
+                    id="folderGridViewBtn"
+                    title="Tampilan card/grid">
+                <i class="bi bi-grid-3x3-gap"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary drive-view-btn"
+                    id="folderListViewBtn"
+                    title="Tampilan list">
+                <i class="bi bi-list-ul"></i>
+            </button>
+        </div>
     </div>
 
     @if($folders->count())
@@ -951,7 +999,23 @@
 
     searchInput?.addEventListener('input', filterItems);
 
-    // Grid / List view
+    // Grid / List view untuk Folder
+    const folderGridViewBtn = document.getElementById('folderGridViewBtn');
+    const folderListViewBtn = document.getElementById('folderListViewBtn');
+
+    function setFolderViewMode(mode) {
+        if (!folderGrid) return;
+
+        const isList = mode === 'list';
+        folderGrid.classList.toggle('list-mode', isList);
+        folderGridViewBtn?.classList.toggle('active', !isList);
+        folderListViewBtn?.classList.toggle('active', isList);
+    }
+
+    folderGridViewBtn?.addEventListener('click', () => setFolderViewMode('grid'));
+    folderListViewBtn?.addEventListener('click', () => setFolderViewMode('list'));
+
+    // Grid / List view untuk File
     const gridViewBtn = document.getElementById('gridViewBtn');
     const listViewBtn = document.getElementById('listViewBtn');
 
