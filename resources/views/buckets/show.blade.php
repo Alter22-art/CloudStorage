@@ -49,7 +49,7 @@
     .drive-folder-grid,
     .drive-file-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
         gap: 12px;
     }
 
@@ -75,7 +75,7 @@
         gap: 12px;
         min-width: 0;
         width: 100%;
-        padding: 15px 16px;
+        padding: 15px 18px 15px 15px;
         color: #1e293b;
         text-decoration: none;
     }
@@ -410,7 +410,7 @@
                             <span class="small text-secondary">Folder</span>
                         </span>
 
-                        <i class="bi bi-chevron-right text-secondary small flex-shrink-0 ms-auto"></i>
+                        <i class="bi bi-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                     </a>
 
                     {{-- Tombol Edit dan Hapus Folder --}}
