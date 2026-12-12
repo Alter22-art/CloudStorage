@@ -49,7 +49,7 @@
     .drive-folder-grid,
     .drive-file-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 12px;
     }
 
@@ -59,29 +59,29 @@
         border: 1px solid #e2e8f0;
         border-radius: 12px;
         background: #fff;
-        transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        transition: border-color .18s ease, box-shadow .18s ease;
     }
 
     .drive-folder-item:hover,
     .drive-file-item:hover {
         border-color: #cbd5e1;
         box-shadow: 0 5px 16px rgba(15, 23, 42, .06);
-        transform: translateY(-2px);
     }
 
     .drive-folder-link {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        width: 100%;
-        padding: 15px 18px 15px 15px;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 15px 16px !important;
         color: #1e293b;
         text-decoration: none;
     }
 
     .drive-folder-link .bi-chevron-right {
-        flex-shrink: 0;
+        flex-shrink: 0 !important;
+        margin-left: auto !important;
     }
 
     .drive-folder-icon {
@@ -125,7 +125,6 @@
         border-bottom: 1px solid #e2e8f0;
         border-radius: 0;
         box-shadow: none;
-        transform: none;
     }
 
     .drive-file-grid.list-mode .drive-file-main {

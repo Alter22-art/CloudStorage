@@ -25,7 +25,9 @@
             --sidebar-width: 264px;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
@@ -159,9 +161,11 @@
         /* Main Shell */
         .app-main-wrapper {
             margin-left: var(--sidebar-width);
+            min-width: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: clip;
         }
 
         .app-topbar {
