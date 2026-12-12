@@ -16,7 +16,7 @@ class FolderController extends Controller
         ]);
 
         if (!empty($validated['parent_id'])) {
-            $parent = Folder::where('id', $validated['parent_id'])
+            Folder::where('id', $validated['parent_id'])
                 ->where('bucket_id', $bucket->id)
                 ->firstOrFail();
         }
@@ -27,6 +27,18 @@ class FolderController extends Controller
         ]);
 
         return back()->with('success', 'Folder berhasil dibuat!');
+    }
+
+    public function update(Request $request, Folder $folder)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $folder->name = $validated['name'];
+        $folder->save();
+
+        return back()->with('success', 'Nama folder berhasil diperbarui!');
     }
 
     public function destroy(Folder $folder)

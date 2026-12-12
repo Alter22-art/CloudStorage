@@ -77,6 +77,32 @@ class FileController extends Controller
             ->with('success', 'File berhasil diunggah!');
     }
 
+    public function rename(Request $request, StoredFile $file)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:200',
+        ]);
+
+        $originalExtension = pathinfo($file->original_name, PATHINFO_EXTENSION);
+        $cleanInputName = trim(pathinfo($validated['name'], PATHINFO_FILENAME));
+
+        if ($cleanInputName === '') {
+            return back()->withErrors([
+                'name' => 'Nama file tidak boleh kosong.',
+            ]);
+        }
+
+        $newOriginalName = $originalExtension !== ''
+            ? $cleanInputName . '.' . $originalExtension
+            : $cleanInputName;
+
+        $file->update([
+            'original_name' => $newOriginalName,
+        ]);
+
+        return back()->with('success', 'Nama file berhasil diubah!');
+    }
+
     public function download(StoredFile $file)
     {
         abort_unless(

@@ -315,10 +315,12 @@
                  style="width: 48px; height: 48px; background: {{ $currentFolder ? '#fffbeb' : '#eef2ff' }}; color: {{ $currentFolder ? '#d97706' : '#4f46e5' }}; font-size: 1.35rem;">
                 <i class="bi {{ $currentFolder ? 'bi-folder2-open' : 'bi-database-fill' }}"></i>
             </div>
+
             <div class="min-w-0">
                 <h3 class="fw-bold mb-1 text-break">
                     {{ $currentFolder ? $currentFolder->name : $bucket->name }}
                 </h3>
+
                 <p class="text-secondary small mb-0">
                     {{ $currentFolder ? 'Folder di dalam ' . $bucket->name : ($bucket->description ?: 'Kelola seluruh folder dan file dalam bucket ini.') }}
                 </p>
@@ -329,6 +331,7 @@
             <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
                 <i class="bi bi-folder-fill text-warning me-1"></i>{{ $folders->count() }} Folder
             </span>
+
             <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
                 <i class="bi bi-file-earmark text-primary me-1"></i>{{ $files->count() }} File
             </span>
@@ -357,10 +360,12 @@
                    placeholder="Cari folder atau file..." autocomplete="off">
         </div>
     </div>
+
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
         <span class="small text-secondary" id="searchResultInfo">
             Menampilkan {{ $folders->count() }} folder dan {{ $files->count() }} file
         </span>
+
         @if($currentFolder)
             <a href="{{ route('buckets.show', $bucket->id) }}" class="small text-decoration-none">
                 <i class="bi bi-house-door me-1"></i>Kembali ke root bucket
@@ -375,6 +380,7 @@
         <h6 class="fw-bold mb-0">
             <i class="bi bi-folder-fill text-warning me-2"></i>Folder
         </h6>
+
         <span class="text-secondary small" id="folderCount">{{ $folders->count() }} item</span>
     </div>
 
@@ -384,27 +390,114 @@
                 <div class="drive-folder-item searchable-item"
                      data-search="{{ strtolower($folder->name) }}"
                      data-item-type="folder">
+
                     <a href="{{ route('folders.show', ['bucket' => $bucket->id, 'folder' => $folder->id]) }}"
                        class="drive-folder-link">
+
                         <span class="drive-folder-icon">
                             <i class="bi bi-folder-fill"></i>
                         </span>
+
                         <span class="flex-grow-1 min-w-0">
-                            <span class="drive-folder-name d-block fw-semibold">{{ $folder->name }}</span>
+                            <span class="drive-folder-name d-block fw-semibold">
+                                {{ $folder->name }}
+                            </span>
                             <span class="small text-secondary">Folder</span>
                         </span>
+
                         <i class="bi bi-chevron-right text-secondary small"></i>
                     </a>
-                    <div class="drive-folder-delete">
-                        <form action="{{ route('folders.destroy', $folder->id) }}" method="POST"
+
+                    {{-- Tombol Edit dan Hapus Folder --}}
+                    <div class="drive-folder-delete d-flex justify-content-end gap-2">
+                        <button type="button"
+                                class="btn btn-sm btn-light text-primary border"
+                                data-bs-toggle="modal"
+                                data-bs-target="#renameFolderModal{{ $folder->id }}"
+                                title="Rename folder"
+                                aria-label="Rename folder">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                        <form action="{{ route('folders.destroy', $folder->id) }}"
+                              method="POST"
                               onsubmit="return confirm('Hapus folder ini beserta isinya?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-light text-danger border"
-                                    title="Hapus folder" aria-label="Hapus folder">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-light text-danger border"
+                                    title="Hapus folder"
+                                    aria-label="Hapus folder">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </form>
+                    </div>
+                </div>
+
+                {{-- Modal Rename Folder --}}
+                <div class="modal fade"
+                     id="renameFolderModal{{ $folder->id }}"
+                     tabindex="-1"
+                     aria-labelledby="renameFolderModalLabel{{ $folder->id }}"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content drive-modal-card shadow">
+                            <div class="modal-header border-0 pb-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="icon-badge"
+                                         style="background: #fffbeb; color: #d97706;">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="modal-title fw-bold"
+                                            id="renameFolderModalLabel{{ $folder->id }}">
+                                            Rename Folder
+                                        </h5>
+
+                                        <p class="text-secondary small mb-0">
+                                            Ubah nama folder penyimpanan.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Tutup"></button>
+                            </div>
+
+                            <div class="modal-body p-4">
+                                <form action="{{ route('folders.update', $folder->id) }}"
+                                      method="POST">
+                                    @csrf
+                                    @method('PUT')
+
+                                    <div class="mb-3">
+                                        <label for="folderName{{ $folder->id }}"
+                                               class="form-label small fw-semibold">
+                                            Nama Folder
+                                        </label>
+
+                                        <input type="text"
+                                               id="folderName{{ $folder->id }}"
+                                               name="name"
+                                               class="form-control"
+                                               value="{{ $folder->name }}"
+                                               maxlength="255"
+                                               required>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-primary w-100 py-2">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Simpan Perubahan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             @endforeach
@@ -416,6 +509,7 @@
             <div class="small">Buat folder baru untuk mulai menyusun dokumen.</div>
         </div>
     @endif
+
     <div class="drive-empty d-none mt-3" id="folderNoResult">
         <i class="bi bi-search fs-4 d-block mb-2"></i>
         Tidak ada folder yang cocok dengan pencarian.
@@ -429,11 +523,13 @@
             <h6 class="fw-bold mb-1">
                 <i class="bi bi-files text-primary me-2"></i>File
             </h6>
+
             <span class="text-secondary small" id="fileCount">{{ $files->count() }} file</span>
         </div>
 
         <div class="d-flex align-items-center gap-2">
             <label for="fileSort" class="small text-secondary mb-0">Urutkan:</label>
+
             <select id="fileSort" class="form-select form-select-sm" style="width: auto;">
                 <option value="name-asc">Nama (A–Z)</option>
                 <option value="name-desc">Nama (Z–A)</option>
@@ -442,12 +538,17 @@
             </select>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Tampilan file">
-                <button type="button" class="btn btn-outline-secondary drive-view-btn active"
-                        id="gridViewBtn" title="Tampilan grid">
+                <button type="button"
+                        class="btn btn-outline-secondary drive-view-btn active"
+                        id="gridViewBtn"
+                        title="Tampilan grid">
                     <i class="bi bi-grid-3x3-gap"></i>
                 </button>
-                <button type="button" class="btn btn-outline-secondary drive-view-btn"
-                        id="listViewBtn" title="Tampilan list">
+
+                <button type="button"
+                        class="btn btn-outline-secondary drive-view-btn"
+                        id="listViewBtn"
+                        title="Tampilan list">
                     <i class="bi bi-list-ul"></i>
                 </button>
             </div>
@@ -458,24 +559,33 @@
         <div class="drive-file-grid" id="fileGrid">
             @foreach($files as $file)
                 @php $meta = $fileMeta($file->original_name); @endphp
+
                 <div class="drive-file-item searchable-item"
                      data-search="{{ strtolower($file->original_name) }}"
                      data-item-type="file"
                      data-name="{{ strtolower($file->original_name) }}"
                      data-size="{{ (int) $file->size }}">
+
                     <div class="drive-file-main">
                         <div class="drive-file-icon"
                              style="background: {{ $meta['bg'] }}; color: {{ $meta['color'] }};">
                             <i class="bi {{ $meta['icon'] }}"></i>
                         </div>
+
                         <div class="drive-file-info">
                             <div class="drive-file-name fw-semibold text-dark"
                                  title="{{ $file->original_name }}">
                                 {{ $file->original_name }}
                             </div>
+
                             <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-                                <span class="badge bg-light text-dark border">{{ $meta['label'] }}</span>
-                                <span class="small text-secondary">{{ $formatFileSize($file->size) }}</span>
+                                <span class="badge bg-light text-dark border">
+                                    {{ $meta['label'] }}
+                                </span>
+
+                                <span class="small text-secondary">
+                                    {{ $formatFileSize($file->size) }}
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -487,15 +597,94 @@
                             <i class="bi bi-download me-1"></i><span>Download</span>
                         </a>
 
-                        <form action="{{ route('files.destroy', $file->id) }}" method="POST"
+                        <button type="button"
+                                class="btn btn-outline-secondary btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#renameFileModal{{ $file->id }}"
+                                title="Rename file"
+                                aria-label="Rename file">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                        <form action="{{ route('files.destroy', $file->id) }}"
+                              method="POST"
                               onsubmit="return confirm('Hapus file ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-outline-danger btn-sm"
-                                    title="Hapus file" aria-label="Hapus file">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm"
+                                    title="Hapus file"
+                                    aria-label="Hapus file">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </form>
+                    </div>
+                </div>
+
+                {{-- Modal Rename File --}}
+                <div class="modal fade"
+                     id="renameFileModal{{ $file->id }}"
+                     tabindex="-1"
+                     aria-labelledby="renameFileModalLabel{{ $file->id }}"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content drive-modal-card shadow">
+                            <div class="modal-header border-0 pb-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="icon-badge"
+                                         style="background: {{ $meta['bg'] }}; color: {{ $meta['color'] }};">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="modal-title fw-bold"
+                                            id="renameFileModalLabel{{ $file->id }}">
+                                            Rename File
+                                        </h5>
+
+                                        <p class="text-secondary small mb-0">
+                                            Ekstensi <strong>.{{ strtolower(pathinfo($file->original_name, PATHINFO_EXTENSION)) }}</strong> akan dipertahankan otomatis.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Tutup"></button>
+                            </div>
+
+                            <div class="modal-body p-4">
+                                <form action="{{ route('files.rename', $file->id) }}"
+                                      method="POST">
+                                    @csrf
+                                    @method('PUT')
+
+                                    <div class="mb-3">
+                                        <label for="fileName{{ $file->id }}"
+                                               class="form-label small fw-semibold">
+                                            Nama File
+                                        </label>
+
+                                        <input type="text"
+                                               id="fileName{{ $file->id }}"
+                                               name="name"
+                                               class="form-control"
+                                               value="{{ pathinfo($file->original_name, PATHINFO_FILENAME) }}"
+                                               maxlength="200"
+                                               required>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-primary w-100 py-2">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Simpan Nama File
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             @endforeach
@@ -515,7 +704,12 @@
 </div>
 
 {{-- Modal Buat Folder --}}
-<div class="modal fade" id="createFolderModal" tabindex="-1" aria-labelledby="createFolderModalLabel" aria-hidden="true">
+<div class="modal fade"
+     id="createFolderModal"
+     tabindex="-1"
+     aria-labelledby="createFolderModalLabel"
+     aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content drive-modal-card shadow">
             <div class="modal-header border-0 pb-0">
@@ -523,27 +717,55 @@
                     <div class="icon-badge" style="background: #fffbeb; color: #d97706;">
                         <i class="bi bi-folder-plus"></i>
                     </div>
+
                     <div>
-                        <h5 class="modal-title fw-bold" id="createFolderModalLabel">Buat Folder Baru</h5>
-                        <p class="text-secondary small mb-0">Buat direktori untuk merapikan dokumen.</p>
+                        <h5 class="modal-title fw-bold" id="createFolderModalLabel">
+                            Buat Folder Baru
+                        </h5>
+
+                        <p class="text-secondary small mb-0">
+                            Buat direktori untuk merapikan dokumen.
+                        </p>
                     </div>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"></button>
             </div>
 
             <div class="modal-body p-4">
-                <form action="{{ route('folders.store', $bucket->id) }}" method="POST">
+                <form action="{{ route('folders.store', $bucket->id) }}"
+                      method="POST">
                     @csrf
+
                     <div class="mb-3">
-                        <label for="folderNameInput" class="form-label small fw-semibold">Nama Folder</label>
-                        <input type="text" id="folderNameInput" name="name" class="form-control"
-                               placeholder="Contoh: Semester_Ganjil_2026" value="{{ old('name') }}" required>
+                        <label for="folderNameInput"
+                               class="form-label small fw-semibold">
+                            Nama Folder
+                        </label>
+
+                        <input type="text"
+                               id="folderNameInput"
+                               name="name"
+                               class="form-control"
+                               placeholder="Contoh: Semester_Ganjil_2026"
+                               value="{{ old('name') }}"
+                               required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="parentFolderSelect" class="form-label small fw-semibold">Folder Induk</label>
-                        <select id="parentFolderSelect" name="parent_id" class="form-select">
+                        <label for="parentFolderSelect"
+                               class="form-label small fw-semibold">
+                            Folder Induk
+                        </label>
+
+                        <select id="parentFolderSelect"
+                                name="parent_id"
+                                class="form-select">
                             <option value="">Folder Utama (Root)</option>
+
                             @foreach($bucket->folders as $folder)
                                 <option value="{{ $folder->id }}"
                                     @selected(old('parent_id', $currentFolder?->id) == $folder->id)>
@@ -563,7 +785,12 @@
 </div>
 
 {{-- Modal Upload File --}}
-<div class="modal fade" id="uploadFileModal" tabindex="-1" aria-labelledby="uploadFileModalLabel" aria-hidden="true">
+<div class="modal fade"
+     id="uploadFileModal"
+     tabindex="-1"
+     aria-labelledby="uploadFileModalLabel"
+     aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content drive-modal-card shadow">
             <div class="modal-header border-0 pb-0">
@@ -571,23 +798,42 @@
                     <div class="icon-badge" style="background: #eef2ff; color: #4f46e5;">
                         <i class="bi bi-cloud-arrow-up"></i>
                     </div>
+
                     <div>
-                        <h5 class="modal-title fw-bold" id="uploadFileModalLabel">Upload File</h5>
-                        <p class="text-secondary small mb-0">Unggah satu atau beberapa dokumen sekaligus.</p>
+                        <h5 class="modal-title fw-bold" id="uploadFileModalLabel">
+                            Upload File
+                        </h5>
+
+                        <p class="text-secondary small mb-0">
+                            Unggah satu atau beberapa dokumen sekaligus.
+                        </p>
                     </div>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"></button>
             </div>
 
             <div class="modal-body p-4">
                 <form action="{{ route('files.store', $bucket->id) }}"
-                      method="POST" enctype="multipart/form-data" id="uploadFileForm">
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="uploadFileForm">
                     @csrf
 
                     <div class="mb-3">
-                        <label for="uploadFolderSelect" class="form-label small fw-semibold">Tujuan Folder</label>
-                        <select id="uploadFolderSelect" name="folder_id" class="form-select">
+                        <label for="uploadFolderSelect"
+                               class="form-label small fw-semibold">
+                            Tujuan Folder
+                        </label>
+
+                        <select id="uploadFolderSelect"
+                                name="folder_id"
+                                class="form-select">
                             <option value="">Folder Utama (Root)</option>
+
                             @foreach($bucket->folders as $folder)
                                 <option value="{{ $folder->id }}"
                                     @selected(old('folder_id', $currentFolder?->id) == $folder->id)>
@@ -598,14 +844,25 @@
                     </div>
 
                     <div class="dropzone-box" id="dropzoneArea">
-                        <input type="file" id="fileInput" name="files[]"
-                               class="d-none" accept=".pdf,.docx,.xlsx,.jpg,.jpeg"
-                               multiple required>
-                        <i class="bi bi-cloud-upload fs-1 d-block mb-2" style="color: var(--accent-primary);"></i>
+                        <input type="file"
+                               id="fileInput"
+                               name="files[]"
+                               class="d-none"
+                               accept=".pdf,.docx,.xlsx,.jpg,.jpeg"
+                               multiple
+                               required>
+
+                        <i class="bi bi-cloud-upload fs-1 d-block mb-2"
+                           style="color: var(--accent-primary);"></i>
+
                         <div class="fw-semibold text-dark">
                             Seret file ke sini atau
-                            <span class="text-decoration-underline" style="color: var(--accent-primary);">pilih dari perangkat</span>
+                            <span class="text-decoration-underline"
+                                  style="color: var(--accent-primary);">
+                                pilih dari perangkat
+                            </span>
                         </div>
+
                         <div class="text-secondary small mt-1">
                             PDF, DOCX, XLSX, JPG, JPEG · Maksimal 10 MB per file
                         </div>
@@ -613,7 +870,8 @@
 
                     <div id="selectedFilesList" class="mt-3 small"></div>
 
-                    <button type="submit" class="btn btn-primary w-100 py-2 mt-3">
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-2 mt-3">
                         <i class="bi bi-upload me-1"></i>Unggah File
                     </button>
                 </form>
@@ -642,6 +900,7 @@
         const folderItems = folderGrid
             ? Array.from(folderGrid.querySelectorAll('.searchable-item'))
             : [];
+
         const fileItems = fileGrid
             ? Array.from(fileGrid.querySelectorAll('.searchable-item'))
             : [];
@@ -652,25 +911,37 @@
         folderItems.forEach(item => {
             const visible = (item.dataset.search || '').includes(keyword);
             item.classList.toggle('d-none', !visible);
+
             if (visible) visibleFolders++;
         });
 
         fileItems.forEach(item => {
             const visible = (item.dataset.search || '').includes(keyword);
             item.classList.toggle('d-none', !visible);
+
             if (visible) visibleFiles++;
         });
 
         if (folderCount) folderCount.textContent = `${visibleFolders} item`;
         if (fileCount) fileCount.textContent = `${visibleFiles} file`;
+
         if (folderNoResult) {
-            folderNoResult.classList.toggle('d-none', visibleFolders !== 0 || folderItems.length === 0);
+            folderNoResult.classList.toggle(
+                'd-none',
+                visibleFolders !== 0 || folderItems.length === 0
+            );
         }
+
         if (fileNoResult) {
-            fileNoResult.classList.toggle('d-none', visibleFiles !== 0 || fileItems.length === 0);
+            fileNoResult.classList.toggle(
+                'd-none',
+                visibleFiles !== 0 || fileItems.length === 0
+            );
         }
+
         if (searchResultInfo) {
-            searchResultInfo.textContent = `Menampilkan ${visibleFolders} folder dan ${visibleFiles} file`;
+            searchResultInfo.textContent =
+                `Menampilkan ${visibleFolders} folder dan ${visibleFiles} file`;
         }
     }
 
@@ -680,26 +951,26 @@
     const gridViewBtn = document.getElementById('gridViewBtn');
     const listViewBtn = document.getElementById('listViewBtn');
 
-    function setFileView(view) {
+    function setViewMode(mode) {
         if (!fileGrid) return;
 
-        const isList = view === 'list';
+        const isList = mode === 'list';
         fileGrid.classList.toggle('list-mode', isList);
         gridViewBtn?.classList.toggle('active', !isList);
         listViewBtn?.classList.toggle('active', isList);
     }
 
-    gridViewBtn?.addEventListener('click', () => setFileView('grid'));
-    listViewBtn?.addEventListener('click', () => setFileView('list'));
+    gridViewBtn?.addEventListener('click', () => setViewMode('grid'));
+    listViewBtn?.addEventListener('click', () => setViewMode('list'));
 
     // Sorting file
     const fileSort = document.getElementById('fileSort');
 
-    fileSort?.addEventListener('change', function () {
-        if (!fileGrid) return;
+    function sortFiles() {
+        if (!fileGrid || !fileSort) return;
 
+        const sortBy = fileSort.value;
         const items = Array.from(fileGrid.querySelectorAll('.drive-file-item'));
-        const mode = this.value;
 
         items.sort((a, b) => {
             const nameA = a.dataset.name || '';
@@ -707,92 +978,60 @@
             const sizeA = Number(a.dataset.size || 0);
             const sizeB = Number(b.dataset.size || 0);
 
-            if (mode === 'name-desc') return nameB.localeCompare(nameA);
-            if (mode === 'size-desc') return sizeB - sizeA;
-            if (mode === 'size-asc') return sizeA - sizeB;
-            return nameA.localeCompare(nameB);
+            if (sortBy === 'name-asc') return nameA.localeCompare(nameB);
+            if (sortBy === 'name-desc') return nameB.localeCompare(nameA);
+            if (sortBy === 'size-desc') return sizeB - sizeA;
+            if (sortBy === 'size-asc') return sizeA - sizeB;
+            return 0;
         });
 
         items.forEach(item => fileGrid.appendChild(item));
-    });
+    }
 
-    // Upload drag and drop
-    const dropzone = document.getElementById('dropzoneArea');
+    fileSort?.addEventListener('change', sortFiles);
+
+    // Dropzone upload file
+    const dropzoneArea = document.getElementById('dropzoneArea');
     const fileInput = document.getElementById('fileInput');
     const selectedFilesList = document.getElementById('selectedFilesList');
 
-    if (dropzone && fileInput && selectedFilesList) {
-        function renderSelectedFiles(files) {
-            selectedFilesList.replaceChildren();
+    function renderSelectedFiles(files) {
+        if (!selectedFilesList) return;
 
-            if (!files || files.length === 0) return;
-
-            const heading = document.createElement('div');
-            heading.className = 'fw-semibold text-dark mb-2';
-            heading.textContent = `File terpilih (${files.length}):`;
-            selectedFilesList.appendChild(heading);
-
-            const list = document.createElement('ul');
-            list.className = 'list-group rounded-3';
-
-            Array.from(files).forEach(file => {
-                const item = document.createElement('li');
-                item.className = 'list-group-item d-flex justify-content-between align-items-center gap-2 py-2 px-3';
-
-                const name = document.createElement('span');
-                name.className = 'text-truncate';
-                name.innerHTML = '<i class="bi bi-paperclip me-1 text-primary"></i>';
-                name.appendChild(document.createTextNode(file.name));
-
-                const size = document.createElement('span');
-                size.className = 'badge bg-light text-secondary border flex-shrink-0';
-                size.textContent = `${(file.size / 1024).toFixed(1)} KB`;
-
-                item.append(name, size);
-                list.appendChild(item);
-            });
-
-            selectedFilesList.appendChild(list);
+        if (!files || !files.length) {
+            selectedFilesList.innerHTML = '';
+            return;
         }
 
-        dropzone.addEventListener('click', () => fileInput.click());
+        const listItems = Array.from(files)
+            .map(f => `<li class="text-dark">${f.name}</li>`)
+            .join('');
 
-        fileInput.addEventListener('change', () => {
-            renderSelectedFiles(fileInput.files);
-        });
-
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropzone.addEventListener(eventName, event => {
-                event.preventDefault();
-                event.stopPropagation();
-                dropzone.classList.add('drag-over');
-            });
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropzone.addEventListener(eventName, event => {
-                event.preventDefault();
-                event.stopPropagation();
-                dropzone.classList.remove('drag-over');
-            });
-        });
-
-        dropzone.addEventListener('drop', event => {
-            const droppedFiles = event.dataTransfer?.files;
-            if (!droppedFiles || droppedFiles.length === 0) return;
-
-            fileInput.files = droppedFiles;
-            renderSelectedFiles(droppedFiles);
-        });
+        selectedFilesList.innerHTML = `<div class="fw-semibold mb-1">File dipilih:</div><ul class="mb-0 ps-3">${listItems}</ul>`;
     }
 
-    // Fokus otomatis pada kolom pencarian dengan shortcut Ctrl + K
-    document.addEventListener('keydown', event => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-            event.preventDefault();
-            searchInput?.focus();
+    dropzoneArea?.addEventListener('click', () => fileInput?.click());
+
+    dropzoneArea?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzoneArea.classList.add('drag-over');
+    });
+
+    dropzoneArea?.addEventListener('dragleave', () => {
+        dropzoneArea.classList.remove('drag-over');
+    });
+
+    dropzoneArea?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzoneArea.classList.remove('drag-over');
+
+        if (e.dataTransfer?.files?.length && fileInput) {
+            fileInput.files = e.dataTransfer.files;
+            renderSelectedFiles(fileInput.files);
         }
     });
+
+    fileInput?.addEventListener('change', () => renderSelectedFiles(fileInput.files));
 })();
 </script>
 @endpush

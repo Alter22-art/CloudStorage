@@ -11,7 +11,6 @@ use App\Http\Controllers\SearchController;
 Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');
 
-
 // Bucket Management
 Route::get('/buckets', [BucketController::class, 'index'])
     ->name('buckets.index');
@@ -32,11 +31,12 @@ Route::get('/buckets/{bucket}/folders/{folder}',
     [BucketController::class, 'showFolder'])
     ->name('folders.show');
 
-
-
 // Folder Management
 Route::post('/buckets/{bucket}/folders', [FolderController::class, 'store'])
     ->name('folders.store');
+
+Route::put('/folders/{folder}', [FolderController::class, 'update'])
+    ->name('folders.update');
 
 Route::delete('/folders/{folder}', [FolderController::class, 'destroy'])
     ->name('folders.destroy');
@@ -44,6 +44,9 @@ Route::delete('/folders/{folder}', [FolderController::class, 'destroy'])
 // File Management
 Route::post('/buckets/{bucket}/files', [FileController::class, 'store'])
     ->name('files.store');
+
+Route::put('/files/{file}/rename', [FileController::class, 'rename'])
+    ->name('files.rename');
 
 Route::get('/files/{file}/download', [FileController::class, 'download'])
     ->name('files.download');
