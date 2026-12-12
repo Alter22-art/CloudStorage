@@ -74,9 +74,14 @@
         align-items: center;
         gap: 12px;
         min-width: 0;
-        padding: 15px;
+        width: 100%;
+        padding: 15px 16px;
         color: #1e293b;
         text-decoration: none;
+    }
+
+    .drive-folder-link .bi-chevron-right {
+        flex-shrink: 0;
     }
 
     .drive-folder-icon {
@@ -405,7 +410,7 @@
                             <span class="small text-secondary">Folder</span>
                         </span>
 
-                        <i class="bi bi-chevron-right text-secondary small"></i>
+                        <i class="bi bi-chevron-right text-secondary small flex-shrink-0 ms-auto"></i>
                     </a>
 
                     {{-- Tombol Edit dan Hapus Folder --}}
