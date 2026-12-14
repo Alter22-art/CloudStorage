@@ -408,6 +408,7 @@
     </div>
 </div>
 
+<div class="drive-layout">
 {{-- Folder --}}
 <div class="saas-card drive-section p-4 mb-4">
     <div class="drive-section-heading flex-wrap">
@@ -753,6 +754,8 @@
         <i class="bi bi-search fs-4 d-block mb-2"></i>
         Tidak ada file yang cocok dengan pencarian.
     </div>
+</div>
+
 </div>
 
 {{-- Modal Buat Folder --}}

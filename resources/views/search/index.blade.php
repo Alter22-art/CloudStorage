@@ -4,6 +4,7 @@
 @section('title', 'Pencarian File')
 
 @section('content')
+<div class="search-page">
 
 <div class="mb-4">
     <a href="{{ route('dashboard') }}"
@@ -123,6 +124,8 @@
     <div class="mt-3">
         {{ $files->links() }}
     </div>
+
+</div>
 
 </div>
 

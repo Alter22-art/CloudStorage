@@ -373,6 +373,52 @@
         }
         a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+        /* ===== Tata letak baru ===== */
+        .app-content { width: 100%; max-width: 1320px; margin: 0 auto; }
+        @media (min-width: 992px) {
+            .app-sidebar { width: 100%; height: 68px; flex-direction: row; align-items: center; border-right: 0; border-bottom: 1px solid var(--border-subtle); padding: 0 1.25rem; }
+            .brand-box { border: 0; padding: 0; margin-right: 2rem; }
+            .sidebar-nav { display: flex; align-items: center; gap: .35rem; padding: 0; overflow: visible; }
+            .sidebar-link { margin: 0; white-space: nowrap; }
+            .sidebar-link.active { box-shadow: inset 0 -3px 0 #7fa0ff; }
+            .nav-section-label, .sidebar-footer { display: none; }
+            .sidebar-nav > div:last-child { margin-left: auto; }
+            .app-main-wrapper { margin-left: 0; padding-top: 68px; }
+            .app-topbar { top: 68px; }
+        }
+        @media (min-width: 992px) and (max-width: 1199.98px) { .sidebar-nav > div:last-child { display: none !important; } }
+
+        /* Dashboard: bucket di kiri, statistik jadi panel kanan */
+        @media (min-width: 1100px) {
+            .app-content .dash-page { display: grid; grid-template-columns: minmax(0,1fr) 270px; grid-template-rows: auto auto auto auto 1fr; column-gap: 28px; align-items: start; }
+            .app-content .dash-header { grid-column: 1 / -1; grid-row: 1; }
+            .app-content .dash-section-head { grid-column: 1; grid-row: 2; margin-top: 0; }
+            .app-content .dash-toolbar { grid-column: 1; grid-row: 3; }
+            .app-content #dashBucketContainer { grid-column: 1; grid-row: 4; }
+            .app-content #dashSearchEmpty { grid-column: 1; grid-row: 5; }
+            .app-content .dash-page > .row:not(#dashBucketContainer) { grid-column: 2; grid-row: 2 / span 4; }
+            .app-content .dash-page > .row:not(#dashBucketContainer) > div { width: 100%; }
+            .app-content #dashBucketContainer:not(.dash-list-mode) > .dash-bucket-item { width: 50%; }
+        }
+        .app-content .dash-header, .app-content .bucket-header { background: linear-gradient(120deg, #213a75, #16223c); border-radius: 18px; padding: 28px 30px; }
+        .app-content .dash-header p, .app-content .bucket-header p { color: #c3d0ee; }
+
+        /* My Buckets: kartu berbentuk map folder */
+        .app-content #bucketContainer:not(.bucket-list-mode) { row-gap: 14px; padding-top: 14px; }
+        .app-content #bucketContainer:not(.bucket-list-mode) .bucket-card { border-top-left-radius: 0; }
+        .app-content #bucketContainer:not(.bucket-list-mode) .bucket-card::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 42%; height: 14px; background: var(--bg-raised); border-radius: 10px 14px 0 0; }
+
+        /* File manager: folder di kiri, file di kanan */
+        .drive-layout { display: grid; gap: 1.5rem; align-items: start; }
+        .drive-layout > .saas-card { min-width: 0; margin: 0 !important; }
+        @media (min-width: 1100px) { .drive-layout { grid-template-columns: 320px minmax(0,1fr); } }
+
+        /* Pencarian: kolom tengah */
+        .search-page { max-width: 860px; margin: 0 auto; }
+        .search-page h3 { text-align: center; font-size: 2rem; margin: 1.5rem 0 !important; }
+        .search-page .input-group .form-control { padding: 1rem 1.25rem; font-size: 1.05rem; }
+        .search-page .input-group .btn { padding-inline: 1.75rem; }
     </style>
 
     @stack('styles')
