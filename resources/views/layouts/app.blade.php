@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,15 +13,22 @@
 
     <style>
         :root {
-            --bg-canvas: #f8fafc;
-            --bg-surface: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-subtle: #e2e8f0;
-            --accent-primary: #4f46e5;
-            --accent-primary-hover: #4338ca;
-            --accent-secondary: #2563eb;
-            --accent-soft: #eef2ff;
+            color-scheme: dark;
+            --bg-canvas: #0d1526;
+            --bg-sidebar: #090f1d;
+            --bg-surface: #141e33;
+            --bg-raised: #1c2942;
+            --bg-inset: #101a2d;
+            --text-main: #e8edf7;
+            --text-muted: #9aa8c2;
+            --text-faint: #6f7f9d;
+            --border-subtle: #25334f;
+            --border-strong: #374766;
+            --accent-primary: #3f6ae0;
+            --accent-primary-hover: #3359c4;
+            --accent-secondary: #3f6ae0;
+            --accent-text: #9ab4ff;
+            --accent-soft: rgba(95,135,255,.16);
             --sidebar-width: 264px;
         }
 
@@ -72,7 +79,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1.2rem;
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+            box-shadow: 0 6px 16px rgba(95, 135, 255, 0.22);
             flex-shrink: 0;
         }
 
@@ -101,7 +108,7 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #94a3b8;
+            color: var(--text-faint);
             padding: 0 0.65rem;
             margin: 0.75rem 0 0.45rem;
         }
@@ -112,7 +119,7 @@
             gap: 0.7rem;
             padding: 0.68rem 0.8rem;
             border-radius: 10px;
-            color: #475569;
+            color: #aab6ca;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.92rem;
@@ -122,12 +129,12 @@
 
         .sidebar-link i {
             font-size: 1.05rem;
-            color: #64748b;
+            color: var(--text-muted);
             transition: color 0.18s ease;
         }
 
         .sidebar-link:hover {
-            background-color: #f1f5f9;
+            background-color: var(--border-subtle);
             color: var(--text-main);
         }
 
@@ -148,7 +155,7 @@
         .sidebar-footer {
             padding: 1rem 1.25rem;
             border-top: 1px solid var(--border-subtle);
-            background-color: #fafbff;
+            background-color: var(--bg-sidebar);
         }
 
         .storage-pill {
@@ -169,7 +176,7 @@
         }
 
         .app-topbar {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(13, 21, 38, 0.92);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 0.85rem 1.75rem;
@@ -179,7 +186,7 @@
         }
 
         .topbar-search .form-control {
-            background-color: #f8fafc;
+            background-color: var(--bg-inset);
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
             font-size: 0.88rem;
@@ -187,9 +194,9 @@
         }
 
         .topbar-search .form-control:focus {
-            background-color: #ffffff;
+            background-color: var(--bg-surface);
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            box-shadow: 0 0 0 3px rgba(95, 135, 255, 0.12);
         }
 
         .topbar-search .search-icon {
@@ -264,7 +271,7 @@
         .form-control,
         .form-select {
             border-radius: 10px;
-            border-color: #cbd5e1;
+            border-color: var(--border-strong);
             padding: 0.58rem 0.85rem;
             font-size: 0.9rem;
         }
@@ -272,7 +279,7 @@
         .form-control:focus,
         .form-select:focus {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            box-shadow: 0 0 0 3px rgba(95, 135, 255, 0.12);
         }
 
         .sidebar-backdrop {
@@ -308,6 +315,64 @@
                 padding: 1.15rem;
             }
         }
+
+        /* ===== Tema gelap: penyesuaian Bootstrap ===== */
+        [data-bs-theme="dark"] {
+            --bs-body-bg: var(--bg-canvas);
+            --bs-body-color: var(--text-main);
+            --bs-border-color: var(--border-subtle);
+            --bs-secondary-bg: var(--bg-raised);
+            --bs-tertiary-bg: var(--bg-inset);
+            --bs-primary-rgb: 127,160,255;
+            --bs-link-color-rgb: 154,180,255;
+            --bs-link-hover-color-rgb: 190,207,255;
+        }
+        body { font-variant-numeric: tabular-nums; }
+        .app-sidebar, .sidebar-footer { background: var(--bg-sidebar); }
+        .sidebar-link.active { color: #fff; box-shadow: inset 3px 0 0 #7fa0ff; }
+        .sidebar-link.active i, .sidebar-link:hover i { color: var(--accent-text); }
+        .brand-logo { box-shadow: none; }
+        .nav-section-label { text-transform: none; letter-spacing: 0; font-size: .78rem; }
+        .text-secondary, .text-muted { color: var(--text-muted) !important; }
+        .text-dark { color: var(--text-main) !important; }
+        .bg-light, .text-bg-light {
+            background-color: var(--bg-raised) !important;
+            color: var(--text-main) !important;
+        }
+        .border { border-color: var(--border-subtle) !important; }
+        .btn-light {
+            --bs-btn-bg: var(--bg-raised);
+            --bs-btn-color: var(--text-main);
+            --bs-btn-border-color: var(--border-subtle);
+            --bs-btn-hover-bg: #26375a;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-border-color: var(--border-strong);
+            --bs-btn-active-bg: #26375a;
+            --bs-btn-active-color: #fff;
+        }
+        .btn-primary { color: #fff; }
+        .btn-outline-primary { color: var(--accent-text); border-color: var(--border-strong); }
+        .btn-outline-primary:hover { color: #fff; }
+        .form-control, .form-select {
+            background-color: var(--bg-inset);
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+        .form-control:focus, .form-select:focus { background-color: var(--bg-inset); color: var(--text-main); }
+        .form-control::placeholder, input::placeholder { color: var(--text-faint); }
+        input { color: var(--text-main); }
+        .modal-content, .dropdown-menu {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong) !important;
+        }
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 
     @stack('styles')

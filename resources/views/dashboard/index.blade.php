@@ -18,12 +18,12 @@
     };
 
     $colors = [
-        ['bg' => '#dbeafe', 'color' => '#2563eb'],
-        ['bg' => '#dcfce7', 'color' => '#16a34a'],
-        ['bg' => '#fef3c7', 'color' => '#d97706'],
-        ['bg' => '#f3e8ff', 'color' => '#9333ea'],
-        ['bg' => '#ffe4e6', 'color' => '#e11d48'],
-        ['bg' => '#cffafe', 'color' => '#0891b2'],
+        ['bg' => 'rgba(96,165,250,.14)', 'color' => '#7fb0ff'],
+        ['bg' => 'rgba(74,222,128,.14)', 'color' => '#4ade80'],
+        ['bg' => 'rgba(251,191,92,.14)', 'color' => '#fbbf5c'],
+        ['bg' => 'rgba(192,132,252,.14)', 'color' => '#c79bff'],
+        ['bg' => 'rgba(251,113,133,.14)', 'color' => '#fb7f95'],
+        ['bg' => 'rgba(34,211,238,.14)', 'color' => '#4fd6ee'],
     ];
 
     $bucketMeta = function ($name) {
@@ -59,7 +59,7 @@
 <style>
     .dash-page {
         padding: 10px 5px 30px;
-        color: #1e293b;
+        color: var(--text-main);
     }
 
     .dash-header {
@@ -75,27 +75,27 @@
         font-size: 26px;
         font-weight: 700;
         margin-bottom: 4px;
-        color: #1e293b;
+        color: var(--text-main);
     }
 
     .dash-subtitle {
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 14px;
         margin: 0;
     }
 
     .stat-card {
         height: 100%;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
-        background: #fff;
+        background: var(--bg-surface);
         padding: 20px;
         transition: .2s ease;
     }
 
     .stat-card:hover {
         transform: translateY(-2px);
-        border-color: #bfdbfe;
+        border-color: var(--accent-primary);
         box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
     }
 
@@ -113,7 +113,7 @@
     .stat-value {
         font-size: 28px;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--text-main);
         line-height: 1.2;
     }
 
@@ -146,28 +146,28 @@
         left: 15px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: var(--text-faint);
     }
 
     .dash-search input {
         width: 100%;
         padding: 11px 15px 11px 42px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 10px;
         outline: none;
-        background: #fff;
+        background: var(--bg-surface);
     }
 
     .dash-search input:focus {
-        border-color: #3b82f6;
+        border-color: var(--accent-primary);
         box-shadow: 0 0 0 3px rgba(59, 130, 246, .1);
     }
 
     .dash-bucket-card {
         height: 100%;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
-        background: #fff;
+        background: var(--bg-surface);
         padding: 18px;
         transition: .2s ease;
         display: flex;
@@ -177,7 +177,7 @@
 
     .dash-bucket-card:hover {
         transform: translateY(-3px);
-        border-color: #bfdbfe;
+        border-color: var(--accent-primary);
         box-shadow: 0 8px 24px rgba(15, 23, 42, .07);
     }
 
@@ -204,25 +204,25 @@
         font-size: 16px;
         font-weight: 700;
         margin-bottom: 6px;
-        color: #1e293b;
+        color: var(--text-main);
         word-break: break-word;
     }
 
     .dash-bucket-desc {
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 13px;
         margin-bottom: 18px;
     }
 
     .dash-bucket-footer {
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--border-subtle);
         padding-top: 14px;
     }
 
     .dash-bucket-stats {
         display: flex;
         gap: 18px;
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 12px;
         margin-bottom: 14px;
     }
@@ -234,14 +234,14 @@
     .dash-empty {
         text-align: center;
         padding: 60px 20px;
-        background: #fff;
-        border: 1px dashed #cbd5e1;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border-strong);
         border-radius: 15px;
     }
 
     .dash-empty-icon {
         font-size: 52px;
-        color: #94a3b8;
+        color: var(--text-faint);
         margin-bottom: 12px;
     }
 
@@ -341,7 +341,7 @@
             <div class="stat-card">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <span class="text-secondary fw-semibold small">Total Bucket</span>
-                    <div class="stat-icon" style="background: #dbeafe; color: #2563eb;">
+                    <div class="stat-icon" style="background: rgba(96,165,250,.14); color: #7fb0ff;">
                         <i class="bi bi-hdd-stack"></i>
                     </div>
                 </div>
@@ -354,7 +354,7 @@
             <div class="stat-card">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <span class="text-secondary fw-semibold small">Total Folder</span>
-                    <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                    <div class="stat-icon" style="background: rgba(251,191,92,.14); color: #fbbf5c;">
                         <i class="bi bi-folder2-open"></i>
                     </div>
                 </div>
@@ -367,7 +367,7 @@
             <div class="stat-card">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <span class="text-secondary fw-semibold small">Total File</span>
-                    <div class="stat-icon" style="background: #e0e7ff; color: #4f46e5;">
+                    <div class="stat-icon" style="background: rgba(129,161,255,.14); color: #8fabff;">
                         <i class="bi bi-files"></i>
                     </div>
                 </div>
@@ -380,7 +380,7 @@
             <div class="stat-card">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <span class="text-secondary fw-semibold small">Total Penyimpanan</span>
-                    <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">
+                    <div class="stat-icon" style="background: rgba(74,222,128,.14); color: #4ade80;">
                         <i class="bi bi-cloud-check"></i>
                     </div>
                 </div>
@@ -393,7 +393,7 @@
     {{-- Section Header Daftar Bucket --}}
     <div class="dash-section-head">
         <div>
-            <h5 class="fw-bold mb-1" style="color: #1e293b;">Daftar Bucket Penyimpanan</h5>
+            <h5 class="fw-bold mb-1" style="color: var(--text-main);">Daftar Bucket Penyimpanan</h5>
             <p class="dash-subtitle">
                 Pilih bucket untuk melihat folder dan mengunggah berkas.
             </p>

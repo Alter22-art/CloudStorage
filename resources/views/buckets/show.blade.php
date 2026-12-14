@@ -24,7 +24,7 @@
         top: 50%;
         left: 14px;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: var(--text-faint);
         pointer-events: none;
     }
 
@@ -56,15 +56,15 @@
     .drive-folder-item,
     .drive-file-item {
         min-width: 0;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 12px;
-        background: #fff;
+        background: var(--bg-surface);
         transition: border-color .18s ease, box-shadow .18s ease;
     }
 
     .drive-folder-item:hover,
     .drive-file-item:hover {
-        border-color: #cbd5e1;
+        border-color: var(--border-strong);
         box-shadow: 0 5px 16px rgba(15, 23, 42, .06);
     }
 
@@ -75,7 +75,7 @@
         min-width: 0 !important;
         width: 100% !important;
         padding: 15px 16px !important;
-        color: #1e293b;
+        color: var(--text-main);
         text-decoration: none;
     }
 
@@ -92,8 +92,8 @@
         width: 42px;
         height: 42px;
         border-radius: 11px;
-        background: #fffbeb;
-        color: #d97706;
+        background: rgba(251,191,92,.14);
+        color: #fbbf5c;
         font-size: 1.35rem;
     }
 
@@ -113,7 +113,7 @@
     .drive-folder-grid.list-mode {
         grid-template-columns: 1fr !important;
         gap: 0;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid var(--border-subtle);
     }
 
     .drive-folder-grid.list-mode .drive-folder-item {
@@ -123,7 +123,7 @@
         gap: 12px;
         padding: 8px 10px;
         border: 0;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border-subtle);
         border-radius: 0;
         box-shadow: none;
     }
@@ -142,7 +142,7 @@
     .drive-file-grid.list-mode {
         grid-template-columns: 1fr;
         gap: 0;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid var(--border-subtle);
     }
 
     .drive-file-grid.list-mode .drive-file-item {
@@ -152,7 +152,7 @@
         gap: 14px;
         padding: 12px 14px;
         border: 0;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border-subtle);
         border-radius: 0;
         box-shadow: none;
     }
@@ -201,16 +201,16 @@
     .drive-empty {
         padding: 34px 15px;
         text-align: center;
-        color: #64748b;
-        border: 1px dashed #cbd5e1;
+        color: var(--text-muted);
+        border: 1px dashed var(--border-strong);
         border-radius: 12px;
-        background: #f8fafc;
+        background: var(--bg-inset);
     }
 
     .dropzone-box {
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed var(--border-strong);
         border-radius: 14px;
-        background: #f8fafc;
+        background: var(--bg-inset);
         padding: 1.5rem 1rem;
         text-align: center;
         cursor: pointer;
@@ -220,7 +220,7 @@
     .dropzone-box:hover,
     .dropzone-box.drag-over {
         border-color: var(--accent-primary);
-        background: #eef2ff;
+        background: var(--accent-soft);
     }
 
     .drive-view-btn.active {
@@ -263,11 +263,11 @@
         $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
         return match ($ext) {
-            'pdf' => ['icon' => 'bi-file-earmark-pdf-fill', 'color' => '#dc2626', 'bg' => '#fef2f2', 'label' => 'PDF'],
-            'docx' => ['icon' => 'bi-file-earmark-word-fill', 'color' => '#2563eb', 'bg' => '#eff6ff', 'label' => 'DOCX'],
-            'xlsx' => ['icon' => 'bi-file-earmark-excel-fill', 'color' => '#059669', 'bg' => '#ecfdf5', 'label' => 'XLSX'],
-            'jpg', 'jpeg' => ['icon' => 'bi-file-earmark-image-fill', 'color' => '#7c3aed', 'bg' => '#f5f3ff', 'label' => strtoupper($ext)],
-            default => ['icon' => 'bi-file-earmark-text-fill', 'color' => '#475569', 'bg' => '#f1f5f9', 'label' => strtoupper($ext ?: 'FILE')],
+            'pdf' => ['icon' => 'bi-file-earmark-pdf-fill', 'color' => '#ff8585', 'bg' => 'rgba(248,113,113,.14)', 'label' => 'PDF'],
+            'docx' => ['icon' => 'bi-file-earmark-word-fill', 'color' => '#7fb0ff', 'bg' => 'rgba(96,165,250,.14)', 'label' => 'DOCX'],
+            'xlsx' => ['icon' => 'bi-file-earmark-excel-fill', 'color' => '#45d6a0', 'bg' => 'rgba(52,211,153,.14)', 'label' => 'XLSX'],
+            'jpg', 'jpeg' => ['icon' => 'bi-file-earmark-image-fill', 'color' => '#b79cff', 'bg' => 'rgba(167,139,250,.14)', 'label' => strtoupper($ext)],
+            default => ['icon' => 'bi-file-earmark-text-fill', 'color' => '#aab6ca', 'bg' => 'rgba(148,163,184,.14)', 'label' => strtoupper($ext ?: 'FILE')],
         };
     };
 
@@ -346,7 +346,7 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div class="d-flex align-items-center gap-3">
             <div class="icon-badge"
-                 style="width: 48px; height: 48px; background: {{ $currentFolder ? '#fffbeb' : '#eef2ff' }}; color: {{ $currentFolder ? '#d97706' : '#4f46e5' }}; font-size: 1.35rem;">
+                 style="width: 48px; height: 48px; background: {{ $currentFolder ? 'rgba(251,191,92,.14)' : 'var(--accent-soft)' }}; color: {{ $currentFolder ? '#fbbf5c' : '#8fabff' }}; font-size: 1.35rem;">
                 <i class="bi {{ $currentFolder ? 'bi-folder2-open' : 'bi-database-fill' }}"></i>
             </div>
 
@@ -499,7 +499,7 @@
                             <div class="modal-header border-0 pb-0">
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="icon-badge"
-                                         style="background: #fffbeb; color: #d97706;">
+                                         style="background: rgba(251,191,92,.14); color: #fbbf5c;">
                                         <i class="bi bi-pencil-square"></i>
                                     </div>
 
@@ -766,7 +766,7 @@
         <div class="modal-content drive-modal-card shadow">
             <div class="modal-header border-0 pb-0">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="icon-badge" style="background: #fffbeb; color: #d97706;">
+                    <div class="icon-badge" style="background: rgba(251,191,92,.14); color: #fbbf5c;">
                         <i class="bi bi-folder-plus"></i>
                     </div>
 
@@ -847,7 +847,7 @@
         <div class="modal-content drive-modal-card shadow">
             <div class="modal-header border-0 pb-0">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="icon-badge" style="background: #eef2ff; color: #4f46e5;">
+                    <div class="icon-badge" style="background: var(--accent-soft); color: #8fabff;">
                         <i class="bi bi-cloud-arrow-up"></i>
                     </div>
 

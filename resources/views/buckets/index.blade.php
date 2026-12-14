@@ -6,7 +6,7 @@
 <style>
     .bucket-page {
         padding: 10px 5px 30px;
-        color: #1e293b;
+        color: var(--text-main);
     }
 
     .bucket-header {
@@ -25,7 +25,7 @@
     }
 
     .bucket-subtitle {
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 14px;
         margin: 0;
     }
@@ -49,28 +49,28 @@
         left: 15px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: var(--text-faint);
     }
 
     .bucket-search input {
         width: 100%;
         padding: 11px 15px 11px 42px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 10px;
         outline: none;
-        background: #fff;
+        background: var(--bg-surface);
     }
 
     .bucket-search input:focus {
-        border-color: #3b82f6;
+        border-color: var(--accent-primary);
         box-shadow: 0 0 0 3px rgba(59,130,246,.1);
     }
 
     .bucket-card {
         height: 100%;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
-        background: #fff;
+        background: var(--bg-surface);
         padding: 18px;
         transition: .2s ease;
         position: relative;
@@ -78,7 +78,7 @@
 
     .bucket-card:hover {
         transform: translateY(-3px);
-        border-color: #bfdbfe;
+        border-color: var(--accent-primary);
         box-shadow: 0 8px 24px rgba(15,23,42,.07);
     }
 
@@ -103,12 +103,12 @@
         font-size: 16px;
         font-weight: 700;
         margin-bottom: 7px;
-        color: #1e293b;
+        color: var(--text-main);
         word-break: break-word;
     }
 
     .bucket-description {
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 13px;
         min-height: 20px;
         margin-bottom: 18px;
@@ -117,9 +117,9 @@
     .bucket-stats {
         display: flex;
         gap: 18px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--border-subtle);
         padding-top: 14px;
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 12px;
     }
 
@@ -140,14 +140,14 @@
     .bucket-empty {
         text-align: center;
         padding: 65px 20px;
-        background: #fff;
-        border: 1px dashed #cbd5e1;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border-strong);
         border-radius: 15px;
     }
 
     .bucket-empty-icon {
         font-size: 55px;
-        color: #94a3b8;
+        color: var(--text-faint);
         margin-bottom: 15px;
     }
 
@@ -281,12 +281,12 @@
 
         @php
             $colors = [
-                ['bg' => '#dbeafe', 'color' => '#2563eb'],
-                ['bg' => '#dcfce7', 'color' => '#16a34a'],
-                ['bg' => '#fef3c7', 'color' => '#d97706'],
-                ['bg' => '#f3e8ff', 'color' => '#9333ea'],
-                ['bg' => '#ffe4e6', 'color' => '#e11d48'],
-                ['bg' => '#cffafe', 'color' => '#0891b2'],
+                ['bg' => 'rgba(96,165,250,.14)', 'color' => '#7fb0ff'],
+                ['bg' => 'rgba(74,222,128,.14)', 'color' => '#4ade80'],
+                ['bg' => 'rgba(251,191,92,.14)', 'color' => '#fbbf5c'],
+                ['bg' => 'rgba(192,132,252,.14)', 'color' => '#c79bff'],
+                ['bg' => 'rgba(251,113,133,.14)', 'color' => '#fb7f95'],
+                ['bg' => 'rgba(34,211,238,.14)', 'color' => '#4fd6ee'],
             ];
 
             $color = $colors[$index % count($colors)];
